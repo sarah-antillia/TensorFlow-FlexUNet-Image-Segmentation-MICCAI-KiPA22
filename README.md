@@ -77,7 +77,6 @@ Renal arteries are thin structures that only account for 0.27% of the whole imag
 Only a small amount of contrast agent has entered the veins making low-significant vein regions, leading to a large challenge to distinguish them from the background.</li>
 </ul>
 <br>
-
 <b>Citation</b><br>
 [1] He, Y., Yang, G., Yang, J., Ge, R., Kong, Y., Zhu, X., Shao,P., Shu H., Dillenseger, J.L., Li, S.,<br>
  2021. Meta grayscale adaptive network for 3D integrated renal 
@@ -104,6 +103,7 @@ during laparoscopic partial nephrectomy. European urology 62, 1001–1008.
 <a href="https://interoperable-europe.ec.europa.eu/licence/creative-commons-attribution-40-international-cc-40">
 CC BY 4.0
 </a>
+<br>
 <br>
 <h3>
 <a id="2">
@@ -141,7 +141,7 @@ As shown above, the number of images of train and valid datasets is large enough
 <br>
 We used the following 4 classes and colors mapping table to generate our PNG dataset with colorized masks from the original NIfTI training dataset 
 by using a simple Python script <a href="./generator/ImageMaskDatasetGenerator.py">ImageMaskDatasetGenerator.py</a>.<br><br>
-<a id="color-class-mapping-table"><b>ICCAI-KiPA22  color class mapping table</b></a>
+<a id="color-class-mapping-table"><b>MICCAI-KiPA22 color class mapping table</b></a>
 <table border=1 style='border-collapse:collapse;' cellpadding='5'>
 <tr><th>Indexed Color</th><th>Color</th><th>RGB</th><th>Class</th></tr>
 <tr><td>1</td><td with='80' height='auto'><img src='./color_class_mapping/renal vein.png' widith='40' height='25'></td><td>(0, 0, 255)</td><td>Renal Vein</td></tr>
@@ -227,7 +227,6 @@ Enabled early stopping callback with patience parameter.
 [train]
 patience      = 10
 </pre>
-
 <b>RGB Color map</b><br>
 Specifed rgb color map dict for MICCAI-KiPA22 1+4 classes.<br>
 <pre>
@@ -237,7 +236,6 @@ mask_file_format = ".png"
 ;MICCAI-KiPA22 rgb color map dict for 1+4 classes.
 rgb_map = {(0,0,0):0, (0,0,255):1,(205,133,63):2,(180,40,40):3,(113,89,166):4, }
 </pre>
-
 <b>Epoch change inference callback</b><br>
 Enabled <a href="./src/EpochChangeInferencer.py">epoch_change_infer callback</a></b>.<br>
 <pre>
@@ -246,7 +244,6 @@ epoch_change_infer       = True
 epoch_change_infer_dir   =  "./epoch_change_infer"
 num_infer_images         = 6
 </pre>
-
 By using this callback, on every epoch_change, the inference procedure can be called
  for 6 images in <b>mini_test</b> folder. This will help you confirm how the predicted mask changes 
  at each epoch during your training process.<br> 
